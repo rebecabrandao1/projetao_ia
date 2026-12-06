@@ -1,58 +1,36 @@
-# projetao_ia
-Trabalho desenvolvido para a disciplina de Inteligência Artificial do PPGI 2026.2, disciplina ministrada pelos professores Evandro Barros e Xu Yang.
-### Projeto desenvolvido para a disciplina de inteligência artificial do ppgi 2026.2
-##### conteúdo:
-### Relatório com até 10 páginas) contendo:
+# Projeto de agentes: avaliação de projetos de pesquisa
 
-arquitetura e papel de cada agente;
+Protótipo que classifica projetos como **recomendado**, **revisão** ou **não recomendado**, com base em um edital sintético.
 
-como os agentes cooperam e resolvem conflitos;
+## Execução
 
-resultados nos casos de teste;
+    python main.py --case P05
+    python main.py --ablation
 
-resposta à pergunta central: o que cada paradigma trouxe de único.
+## Agentes
 
-Código executável com README e a base de casos.
+- **Regras:** verifica relevância, metodologia, viabilidade, documentação e ética, exibindo o rastro.
+- **Bayesiano:** calcula a distribuição posterior das três classes a partir de priors e evidências.
+- **LLM protocolar:** interpreta a descrição segundo os critérios E-01 a E-04 e justifica a decisão.
+- **Neuro-simbólico:** extrai fatos estruturados do texto, valida esses fatos e os entrega a um motor de regras.
 
-Demo de 10 min com um caso completo, incluindo um conflito entre agentes.
+## Protocolos do edital
 
-Casos
+- E-01: projeto relevante, metodologicamente adequado e viável pode ser recomendado.
+- E-02: ausência de relevância ou metodologia adequada impede a recomendação.
+- E-03: pendência ética exige revisão antes da aprovação.
+- E-04: dados ou documentos insuficientes exigem revisão.
 
-Cada grupo cria sua própria base de casos sintéticos (mínimo de 10). A base deve:
+## Casos e demo
 
-incluir casos fáceis, ambíguos e com dados faltantes;
+A base contém 10 casos, incluindo dados faltantes e ambiguidade. O caso P05 é indicado para a demo: possui metodologia e viabilidade, mas apresenta uma pendência de consentimento, permitindo observar conflito entre agentes.
 
-ter ao menos 2 casos em que os agentes discordam;
+## Declaração de uso de LLM
 
-vir com o gabarito esperado e a fonte dos protocolos usados.
+O agente usa um adaptador protocolar offline (heuristica-edital-v1) para execução reprodutível. Se o grupo conectar um modelo externo, registre nome, versão, prompt, finalidade e como o JSON foi validado. A IA foi usada no desenvolvimento deste esqueleto para apoiar código, texto e casos; o grupo deve revisar manualmente regras, gabaritos, fontes e resultados.
 
-Requisitos mínimos
+Limitações: textos ambíguos e campos ausentes podem produzir classificações diferentes; por isso o sistema exibe evidências, rastros, confiança e fatos extraídos.
 
-Os quatro agentes devem estar presentes:
+## Estrutura do relatório
 
-regras, que explica pelo rastro de regras disparadas;
-
-Rede Bayesiana, que explica pelas probabilidades;
-
-LLM, que justifica com base nos protocolos fornecidos;
-
-neuro-simbólico, que combina de fato os dois mundos. Exemplo: o LLM extrai fatos estruturados e um motor de regras valida e infere sobre eles. Chamar o LLM e depois aplicar um if não conta.
-
-Um teste de ablação: o que muda quando cada agente é removido.
-
-Declaração de uso de LLM (obrigatória)
-
-No sistema: qual modelo foi usado, para quê e como as saídas são verificadas.
-
-No desenvolvimento: se usaram IA para código, texto, criação de casos ou base de regras, e em que medida revisaram o resultado.
-
-Limitações observadas: alucinações, inconsistências e como lidaram com elas.
-
-Avaliação
-
-Sistema: 50%
-
-Experimentos e análise: 40%
-
-Demo: 10%
-
+1. problema e edital; 2. arquitetura; 3. cooperação e conflitos; 4. base de casos; 5. resultados; 6. ablação; 7. contribuição única de cada paradigma; 8. declaração de LLM e limitações.
