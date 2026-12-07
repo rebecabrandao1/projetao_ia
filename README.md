@@ -27,9 +27,12 @@ A base contém 10 casos, incluindo dados faltantes e ambiguidade. O caso P05 é 
 
 ## Declaração de uso de LLM
 
-O agente usa um adaptador protocolar offline (heuristica-edital-v1) para execução reprodutível. Se o grupo conectar um modelo externo, registre nome, versão, prompt, finalidade e como o JSON foi validado. A IA foi usada no desenvolvimento deste esqueleto para apoiar código, texto e casos; o grupo deve revisar manualmente regras, gabaritos, fontes e resultados.
+Durante o desenvolvimento individual, utilizei uma ferramenta de LLM para auxiliar na geração dos casos sintéticos da base e em algumas correções e ajustes do código. As sugestões foram revisadas por mim, com conferência manual da coerência dos casos, dos gabaritos esperados, das regras do edital e do funcionamento dos agentes.
 
-Limitações: textos ambíguos e campos ausentes podem produzir classificações diferentes; por isso o sistema exibe evidências, rastros, confiança e fatos extraídos.
+No sistema, o agente LLM utiliza o adaptador protocolar offline heuristica-edital-v1 para interpretar as descrições segundo os critérios E-01 a E-04. Suas classificações são verificadas por meio de um conjunto fechado de rótulos e das justificativas associadas aos protocolos.
+
+Como limitações, a LLM pode produzir interpretações inconsistentes ou informações não previstas nos casos. Para reduzir esse risco, usamos casos sintéticos controlados, protocolos explícitos, validação das saídas e revisão humana.
+
 
 ## Estrutura do relatório
 

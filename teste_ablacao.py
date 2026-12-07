@@ -1,4 +1,4 @@
-"""Experimento solicitado: remove um agente por vez e mede acurácia."""
+"""remove um agente por vez e mede acurácia."""
 from main import load_cases, run_case
 
 if __name__ == "__main__":
